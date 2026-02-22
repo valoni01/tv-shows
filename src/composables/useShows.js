@@ -2,7 +2,6 @@ import { shallowRef, computed } from 'vue'
 
 const API_BASE = 'https://api.tvmaze.com'
 
-// Shared singleton state
 const allShows = shallowRef([])
 const loading = shallowRef(false)
 const error = shallowRef(null)
@@ -64,11 +63,22 @@ export function useShows() {
       .map((genre) => ({ genre, shows: grouped[genre] }))
   })
 
+  /**
+   * Fetch full details for a single show, with cast embedded.
+   * GET /shows/:id?embed=cast
+   */
+  async function fetchShowDetail(id) {
+    const res = await fetch(`${API_BASE}/shows/${id}?embed=cast`)
+    if (!res.ok) throw new Error(`Show not found (${res.status})`)
+    return res.json()
+  }
+
   return {
     allShows,
     showsByGenre,
     loading,
     error,
     fetchAllShows,
+    fetchShowDetail,
   }
 }
