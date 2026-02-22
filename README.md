@@ -1,19 +1,5 @@
 # abn
 
-This template should help get you started developing with Vue 3 in Vite.
-
-## Recommended IDE Setup
-
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
 
 ## Customize configuration
 
@@ -31,8 +17,35 @@ npm install
 npm run dev
 ```
 
-### Compile and Minify for Production
+### Node version
 
-```sh
-npm run build
 ```
+v20.19.4
+```
+
+### Implementation
+
+1. Dashboard with Shows by Genre
+Fetches all shows from the TVMaze API (/shows?page=0)
+Groups shows by genre (a show with multiple genres appears in each)
+Sorts shows within each genre by rating (highest first)
+Genres displayed alphabetically in horizontal scrollable rows
+
+2. Show Detail Page
+Navigates to /shows/:id when clicking a show card
+Fetches show details with embedded cast (/shows/:id?embed=cast)
+Displays: poster, name, year, status, runtime, network, rating, genres, summary, schedule, language, official site link
+Displays cast section with photos, actor names, and character names
+
+3. Search
+Search bar with debounced input (300ms) to avoid excessive API calls
+Searches via /search/shows?q=:query
+Caching — repeated searches for the same query return cached results without hitting the API again
+AbortController — cancels in-flight search requests when the user types something new, preventing race conditions
+Clear button + "Back to all shows" to return to the dashboard
+
+4. Unit Tests (Vitest)
+fetchShows populates allShows with API data
+showsByGenre sorts shows by rating descending within each genre
+searchShows caches results — second call doesn't fetch again
+fetchShowDetail throws a clear error on non-OK response
