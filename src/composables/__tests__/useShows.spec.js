@@ -75,4 +75,32 @@ describe('useShows', () => {
 
     await expect(fetchShowDetail(999)).rejects.toThrow('Show not found (404)')
   })
+
+  // Edge Case Tests
+  it('handles empty data set gracefully', async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve([]),
+    })
+
+    const { allShows, fetchShows } = useShows()
+    await fetchShows()
+
+    expect(allShows.value).toEqual([])
+  })
+
+  it('handles malformed data gracefully', async () => {
+    const malformedData = [
+      { id: 1, name: null, genres: null, rating: null },
+    ]
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve(malformedData),
+    })
+
+    const { allShows, fetchShows } = useShows()
+    await fetchShows()
+
+    expect(allShows.value).toEqual(malformedData)
+  })
 })
