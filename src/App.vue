@@ -1,3 +1,21 @@
 <template>
-  <router-view />
+  <div id="app">
+    <router-view />
+    <Footer />
+  </div>
 </template>
+
+<script>
+import Footer from './components/Footer.vue';
+
+export default {
+  name: 'App',
+  components: {
+    Footer
+  }
+}
+</script>
+
+<style>
+/* Add any global styles here */
+</style>
