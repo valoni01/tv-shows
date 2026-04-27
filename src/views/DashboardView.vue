@@ -4,6 +4,7 @@ import { useShows } from '@/composables/useShows'
 import GenreRow from '@/components/GenreRow.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import ShowCard from '@/components/ShowCard.vue'
+import Footer from '@/components/Footer.vue'
 
 const {
   showsByGenre,
@@ -106,5 +107,8 @@ onMounted(() => {
         />
       </div>
     </div>
+
+    <!-- Footer -->
+    <Footer />
   </div>
 </template>
