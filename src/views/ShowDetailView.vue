@@ -2,6 +2,7 @@
 import { ref, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useShows } from '@/composables/useShows'
+import Footer from '@/components/Footer.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -190,5 +191,8 @@ watchEffect(async () => {
         </div>
       </div>
     </div>
+
+    <!-- Footer -->
+    <Footer />
   </div>
 </template>
