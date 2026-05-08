@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* Set the background color of the entire application to red */
+body {
+  background-color: #FF0000;
+}
+
 /* Hide scrollbar for horizontal scroll rows */
 .scrollbar-hide {
   -ms-overflow-style: none;
