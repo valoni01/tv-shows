@@ -8,3 +8,8 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Custom global styles */
+body {
+  @apply bg-orange-custom;
+}
